@@ -1717,7 +1717,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 951
+    m_Bits: 1983
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -2284,11 +2284,11 @@ Transform:
   m_GameObject: {fileID: 396564314}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 245, y: 400, z: 170}
-  m_LocalScale: {x: 0.80000013, y: 0.8000005, z: 0.8000004}
+  m_LocalPosition: {x: 0, y: 500, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1589655474}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!81 &396564316
 AudioListener:
@@ -4379,6 +4379,7 @@ MonoBehaviour:
   useFadeTransition: 1
   controllerButtonName: Submit
   showDebugLog: 0
+  flag: 0
 --- !u!1 &939369934
 GameObject:
   m_ObjectHideFlags: 0
@@ -4852,7 +4853,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 951
+    m_Bits: 1983
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -7384,7 +7385,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5644030507746144681, guid: ce2548dbc81851b488075bf19a61322a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.4999999
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 5644030507746144681, guid: ce2548dbc81851b488075bf19a61322a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7392,7 +7393,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5644030507746144681, guid: ce2548dbc81851b488075bf19a61322a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.5980763
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 5644030507746144681, guid: ce2548dbc81851b488075bf19a61322a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7686,8 +7687,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dad84fc74abdf4cefb75bc67ad74e833, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  walkableLayer:
+    serializedVersion: 2
+    m_Bits: 1032
   timerScript: {fileID: 482607000}
-  forwardSpeed: 5
+  forwardSpeed: 10
   rotationSpeed: 100
   Info_end: {fileID: 855165179}
   Info_collide: {fileID: 361645151}
@@ -7829,6 +7833,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2792499861452184002, guid: 2a706093cdcc8d24f8b31d830f678399, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1463477242}
+    - targetCorrespondingSourceObject: {fileID: 2792499861452184002, guid: 2a706093cdcc8d24f8b31d830f678399, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 396564315}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3281755754987455352, guid: 2a706093cdcc8d24f8b31d830f678399, type: 3}
       insertIndex: -1
@@ -8080,8 +8087,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dad84fc74abdf4cefb75bc67ad74e833, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  walkableLayer:
+    serializedVersion: 2
+    m_Bits: 1032
   timerScript: {fileID: 482607000}
-  forwardSpeed: 5
+  forwardSpeed: 10
   rotationSpeed: 100
   Info_end: {fileID: 855165179}
   Info_collide: {fileID: 361645151}
@@ -9937,5 +9947,4 @@ SceneRoots:
   - {fileID: 482607001}
   - {fileID: 1280724101}
   - {fileID: 481154960}
-  - {fileID: 396564315}
   - {fileID: 1863117983}

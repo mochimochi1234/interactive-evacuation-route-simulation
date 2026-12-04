@@ -21,6 +21,7 @@ public class PathFind_BrokennessBase : MonoBehaviour
     {
         startID = start;
         goalID = goal;
+        goalID = 20349;
     }
 
     public void SetRoadGraph(Dictionary<int, RoadNode> dictionary)

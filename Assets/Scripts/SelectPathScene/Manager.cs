@@ -77,7 +77,7 @@ public class Manager : MonoBehaviour
 
     void pathfind()
     {
-        int start = 1782;
+        int start = 21713;
         int goal = 18733;
 
         foreach(var refuge in refugeGraph)

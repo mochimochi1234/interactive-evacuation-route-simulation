@@ -16,7 +16,8 @@ public class AStar : MonoBehaviour
     {
         startID = start;
         goalID = goal;
-        goalID = 19490;
+        // goalID = 19490; //kobe
+        goalID = 20432; //nagakute
     }
 
     public void SetRoadGraph(Dictionary<int, RoadNode> dictionary)
