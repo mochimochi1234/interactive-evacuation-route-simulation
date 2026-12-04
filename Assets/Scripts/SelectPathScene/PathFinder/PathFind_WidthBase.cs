@@ -17,7 +17,8 @@ public class PathFind_WidthBase : MonoBehaviour
     {
         startID = start;
         goalID = goal;
-        goalID = 22686;
+        // goalID = 22686; //kobe
+        goalID = 20470; //nagakute
     }
 
     public void SetRoadGraph(Dictionary<int, RoadNode> dictionary)

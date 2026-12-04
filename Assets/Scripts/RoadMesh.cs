@@ -125,6 +125,28 @@ public class RoadMesh : MonoBehaviour
         wallMeshes.Add(myMesh);
     }
 
+    // void CombineAllMeshes()
+    // {
+    //     MeshFilter meshFilter = GetComponent<MeshFilter>();
+
+    //     if (wallMeshes.Count == 0)
+    //         return;
+
+    //     CombineInstance[] combine = new CombineInstance[wallMeshes.Count];
+
+    //     for (int i = 0; i < wallMeshes.Count; i++)
+    //     {
+    //         combine[i].mesh = wallMeshes[i];
+    //         combine[i].transform = Matrix4x4.identity;
+    //     }
+
+    //     Mesh finalMesh = new Mesh();
+    //     finalMesh.CombineMeshes(combine, true, false);
+
+    //     meshFilter.mesh = finalMesh;
+
+        
+    // }
     void CombineAllMeshes()
     {
         MeshFilter meshFilter = GetComponent<MeshFilter>();
@@ -141,10 +163,24 @@ public class RoadMesh : MonoBehaviour
         }
 
         Mesh finalMesh = new Mesh();
+        finalMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
         finalMesh.CombineMeshes(combine, true, false);
 
         meshFilter.mesh = finalMesh;
 
-        
+        // MeshColliderの取得
+        MeshCollider meshCollider = GetComponent<MeshCollider>();
+
+        // MeshColliderが存在しなければ追加
+        if (meshCollider == null)
+        {
+            meshCollider = gameObject.AddComponent<MeshCollider>();
+        }
+
+        // 道路メッシュをColliderに設定
+        meshCollider.sharedMesh = finalMesh;
+
+        // Road Layerを設定
+        gameObject.layer = LayerMask.NameToLayer("Road");
     }
 }

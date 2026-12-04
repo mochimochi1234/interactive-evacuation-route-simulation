@@ -18,12 +18,13 @@ public class PathDrawer : MonoBehaviour
 
         lr.positionCount = path.Count;
         lr.material = lineMaterial;
-        lr.widthMultiplier = 5.0f;
+        lr.widthMultiplier = 10.0f;
         lr.useWorldSpace = true;
 
         for (int i = 0; i < path.Count; i++)
         {
-            lr.SetPosition(i, roadGraph[path[i]].posi);
+            // lr.SetPosition(i, roadGraph[path[i]].posi);
+            lr.SetPosition(i, roadGraph[path[i]].posi + Vector3.up * 1f);
         }
 
         // レイヤー設定

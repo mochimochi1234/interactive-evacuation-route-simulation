@@ -9,6 +9,7 @@ using System.Collections;
 public class PlayerCharaControl : MonoBehaviour
 {
     [Header("Movement Settings")]
+    [SerializeField] private LayerMask walkableLayer;
     public Timer timerScript; //Timerスクリプトをアタッチする
     public float forwardSpeed = 5.0f;//前進速度
     public float rotationSpeed = 100.0f;//回転速度
@@ -126,8 +127,22 @@ public class PlayerCharaControl : MonoBehaviour
         }
 
         anim.SetBool("Run", runFlag); // 入力値に応じて「走る」アニメーションを切り替え
-        transform.position += transform.forward * forwardSpeed * v * Time.deltaTime; // 前進・後退の移動処理
-        transform.Rotate(0, rotationSpeed * h * Time.deltaTime, 0); // 左右の回転処理
+        // transform.position += transform.forward * forwardSpeed * v * Time.deltaTime; // 前進・後退の移動処理
+        // transform.Rotate(0, rotationSpeed * h * Time.deltaTime, 0); // 左右の回転処理
+        // 移動量の計算
+        Vector3 movement = transform.forward * forwardSpeed * v * Time.deltaTime;
+
+        // 移動予定座標
+        Vector3 nextPosition = transform.position + movement;
+
+        // 道路上の場合のみ移動を許可
+        if (IsWalkable(nextPosition))
+        {
+            transform.position = nextPosition;
+        }
+
+        // 回転は常に許可
+        transform.Rotate(0, rotationSpeed * h * Time.deltaTime, 0);
 
         // 瓦礫接触時間を計測し，1秒後にダメージ開始
         if (isTouchingDebris)
@@ -445,5 +460,15 @@ public class PlayerCharaControl : MonoBehaviour
             timerScript.SetWarning(false);
     }
 
+    // 指定された座標に道路が存在するか判定
+    private bool IsWalkable(Vector3 position)
+    {
+        return Physics.Raycast(
+            position + Vector3.up * 2f,
+            Vector3.down,
+            5f,
+            walkableLayer
+        );
+    }
 
 }

@@ -108,8 +108,18 @@ public class RefugeLoader : MonoBehaviour
                     // ここで親のマテリアルを使用
                     mr.material = parentMaterial;
 
+                    // // メッシュを統合して1つにまとめてセット
+                    // mf.mesh = CombineMeshes(meshes);
                     // メッシュを統合して1つにまとめてセット
-                    mf.mesh = CombineMeshes(meshes);
+                    Mesh finalMesh = CombineMeshes(meshes);
+                    mf.mesh = finalMesh;
+
+                    // 床メッシュにMeshColliderを追加
+                    MeshCollider meshCollider = building.AddComponent<MeshCollider>();
+                    meshCollider.sharedMesh = finalMesh;
+
+                    // Refuge Layerを設定
+                    building.layer = LayerMask.NameToLayer("Refuge");
                     
                 }
             }
