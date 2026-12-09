@@ -57,13 +57,13 @@ public class PoliceforceLoader : MonoBehaviour
 
                     Policeforces[entityID] = Policeforce; //IDとオブジェクトの紐付け
 
-                    // コライダーがなければ追加
-                    if (Policeforce.GetComponent<Collider>() == null)
-                    {
-                        BoxCollider collider = Policeforce.AddComponent<BoxCollider>();
-                        collider.size = new Vector3(1f, 2f, 1f); // 元のスケール用
-                        collider.center = new Vector3(0f, 1f, 0f);
-                    }
+                    // // コライダーがなければ追加
+                    // if (Policeforce.GetComponent<Collider>() == null)
+                    // {
+                    //     BoxCollider collider = Policeforce.AddComponent<BoxCollider>();
+                    //     collider.size = new Vector3(1f, 2f, 1f); // 元のスケール用
+                    //     collider.center = new Vector3(0f, 1f, 0f);
+                    // }
                 }
             }
         }
