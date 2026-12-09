@@ -58,12 +58,12 @@ public class FirebrigadeLoader : MonoBehaviour
                     Firebrigades[entityID] = Firebrigade; //IDとオブジェクトの紐付け
                     
                     // コライダーがなければ追加
-                    if (Firebrigade.GetComponent<Collider>() == null)
-                    {
-                        BoxCollider collider = Firebrigade.AddComponent<BoxCollider>();
-                        collider.size = new Vector3(1f, 2f, 1f); // 元のスケール用
-                        collider.center = new Vector3(0f, 1f, 0f);
-                    }
+                    // if (Firebrigade.GetComponent<Collider>() == null)
+                    // {
+                    //     BoxCollider collider = Firebrigade.AddComponent<BoxCollider>();
+                    //     collider.size = new Vector3(1f, 2f, 1f); // 元のスケール用
+                    //     collider.center = new Vector3(0f, 1f, 0f);
+                    // }
                 }
             }
         }

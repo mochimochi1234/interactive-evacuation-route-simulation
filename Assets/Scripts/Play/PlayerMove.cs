@@ -20,6 +20,8 @@ public class PlayerCharaControl : MonoBehaviour
     private Coroutine blinkCoroutine;
     private bool isBlinking = false;
     public float blinkInterval = 1.0f; // 点滅間隔
+    private Vector3 lastValidPosition;
+    private bool hasValidPosition = false;
 
     [Header("HP Settings")]
     public Slider hpSlider;
@@ -129,10 +131,32 @@ public class PlayerCharaControl : MonoBehaviour
         anim.SetBool("Run", runFlag); // 入力値に応じて「走る」アニメーションを切り替え
         // transform.position += transform.forward * forwardSpeed * v * Time.deltaTime; // 前進・後退の移動処理
         // transform.Rotate(0, rotationSpeed * h * Time.deltaTime, 0); // 左右の回転処理
-        // 移動量の計算
-        Vector3 movement = transform.forward * forwardSpeed * v * Time.deltaTime;
+        // // 移動量の計算
+        // Vector3 movement = transform.forward * forwardSpeed * v * Time.deltaTime;
 
-        // 移動予定座標
+        // // 移動予定座標
+        // Vector3 nextPosition = transform.position + movement;
+
+        // 現在位置が道路上か確認
+        if (IsWalkable(transform.position))
+        {
+            // 正常な位置を保存
+            lastValidPosition = transform.position;
+            hasValidPosition = true;
+        }
+        else if (hasValidPosition)
+        {
+            // 道路外に押し出された場合は元の位置に戻す
+            rb.position = lastValidPosition;
+
+            // 押し出された際の水平速度をリセット
+            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+        }
+
+        // 移動量を計算
+        Vector3 movement =
+            transform.forward * forwardSpeed * v * Time.deltaTime;
+
         Vector3 nextPosition = transform.position + movement;
 
         // 道路上の場合のみ移動を許可
